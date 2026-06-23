@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Informe Integrativo de Orientación · Luciana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracota:#A85C3E;
+    --terracota-claro:#C17A5A;
+    --salvia:#8B9A7B;
+    --salvia-osc:#6E7D60;
+    --dorado:#C9A24B;
+    --dorado-osc:#A6842F;
+    --piedra:#8A8275;
+    --piedra-clara:#B7AE9F;
+    --crema:#F6F0E6;
+    --crema-osc:#ECE3D3;
+    --tinta:#3A352E;
+    --tinta-suave:#5A5247;
+    --blanco-calido:#FBF8F2;
+    --rojo-alerta:#B24A3C;
+    --verde-ok:#5E7B52;
+    --sombra:0 10px 40px -18px rgba(58,53,46,.45);
+    --sombra-suave:0 4px 18px -10px rgba(58,53,46,.35);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Jost','Helvetica Neue',system-ui,sans-serif;
+    color:var(--tinta);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, rgba(201,162,75,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(139,154,123,.12), transparent 55%),
+      var(--crema);
+    font-weight:300;
+    line-height:1.75;
+    font-size:17px;
+    letter-spacing:.005em;
+    overflow-x:hidden;
+  }
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- Tipografía ---------- */
+  h1,h2,h3,h4{font-weight:400;line-height:1.2;color:var(--tinta);}
+  .cinzel{font-family:'Cinzel',serif;letter-spacing:.06em;}
+  .cormorant{font-family:'Cormorant Garamond',serif;}
+
+  p{margin-bottom:1.05em;}
+  p:last-child{margin-bottom:0;}
+
+  strong{font-weight:500;color:var(--tinta);}
+  em{font-style:italic;}
+
+  /* ---------- Portada ---------- */
+  .portada{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+    padding:60px 24px;
+    position:relative;
+    background:
+      radial-gradient(700px 500px at 50% 25%, rgba(201,162,75,.16), transparent 60%),
+      linear-gradient(165deg, #2E2A24 0%, #46392E 55%, #5A4536 100%);
+    color:var(--crema);
+    overflow:hidden;
+  }
+  .portada::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 26px);
+    opacity:.6;
+  }
+  .portada-inner{position:relative;z-index:2;max-width:620px;animation:fadeUp 1.4s cubic-bezier(.2,.7,.2,1) both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+  .marca-sup{
+    font-family:'Jost',sans-serif;font-weight:400;
+    letter-spacing:.42em;text-transform:uppercase;
+    font-size:.66rem;color:var(--dorado);
+    margin-bottom:30px;padding-left:.42em;
+  }
+  .sello{
+    width:74px;height:74px;border-radius:50%;
+    border:1.5px solid rgba(201,162,75,.55);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 30px;
+    font-family:'Cinzel',serif;font-size:1.5rem;color:var(--dorado);
+    letter-spacing:.04em;
+    box-shadow:inset 0 0 22px rgba(201,162,75,.18);
+  }
+  .portada h1{
+    font-family:'Cinzel',serif;
+    font-size:clamp(1.7rem,5.4vw,2.7rem);
+    font-weight:500;letter-spacing:.07em;
+    color:#FBF4E6;margin-bottom:8px;
+  }
+  .portada .sub{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.15rem,3.4vw,1.5rem);
+    font-style:italic;color:var(--dorado);font-weight:400;
+    margin-bottom:38px;
+  }
+  .linea-fina{width:64px;height:1px;background:rgba(201,162,75,.6);margin:0 auto 34px;}
+  .portada .para-quien{
+    font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:#F1E7D4;
+    margin-bottom:4px;
+  }
+  .portada .para-quien strong{color:#FBF4E6;font-weight:600;}
+  .portada .meta{
+    font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--piedra-clara);margin-top:30px;font-weight:300;
+  }
+  .codigo{
+    margin-top:34px;font-family:'Jost',monospace;font-size:.7rem;
+    letter-spacing:.28em;color:rgba(201,162,75,.7);
+  }
+  .scroll-hint{
+    position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+    font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--piedra-clara);
+    z-index:2;opacity:.8;animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+  /* ---------- Secciones ---------- */
+  section.bloque{padding:54px 0;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;font-weight:500;
+    letter-spacing:.32em;text-transform:uppercase;font-size:.66rem;
+    color:var(--terracota);margin-bottom:14px;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--terracota);opacity:.6;}
+  h2.titulo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.7rem,5vw,2.3rem);font-weight:600;
+    line-height:1.15;margin-bottom:22px;color:var(--tinta);
+  }
+  h2.titulo .acento{color:var(--terracota);font-style:italic;font-weight:500;}
+
+  .lead{
+    font-family:'Cormorant Garamond',serif;font-size:1.32rem;
+    line-height:1.55;color:var(--tinta-suave);font-weight:400;
+    margin-bottom:26px;
+  }
+
+  /* ---------- Carta ---------- */
+  .carta{
+    background:var(--blanco-calido);
+    border:1px solid var(--crema-osc);
+    border-left:4px solid var(--dorado);
+    border-radius:4px;padding:34px 30px;
+    box-shadow:var(--sombra-suave);
+    font-family:'Cormorant Garamond',serif;font-size:1.24rem;line-height:1.65;
+    color:var(--tinta-suave);
+  }
+  .carta p{margin-bottom:1em;}
+  .carta .saludo{font-size:1.35rem;color:var(--terracota);margin-bottom:.7em;font-weight:500;}
+  .firma-carta{margin-top:1.2em;font-style:italic;color:var(--tinta);}
+
+  /* ---------- Aviso ---------- */
+  .aviso{
+    background:linear-gradient(180deg,#F4EDE0,#EFE6D5);
+    border:1px solid var(--crema-osc);
+    border-radius:6px;padding:26px 28px;
+    position:relative;
+  }
+  .aviso .etq{
+    display:inline-block;font-family:'Jost',sans-serif;font-weight:600;
+    font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;
+    color:#fff;background:var(--piedra);padding:5px 12px;border-radius:3px;margin-bottom:14px;
+  }
+  .aviso h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;margin-bottom:10px;color:var(--tinta);}
+  .aviso p{font-size:.96rem;color:var(--tinta-suave);}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;margin-top:14px;padding-left:6px;}
+  .timeline::before{
+    content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--dorado),var(--salvia),var(--terracota));
+    opacity:.55;
+  }
+  .tl-item{position:relative;padding:0 0 26px 44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute;left:5px;top:3px;width:18px;height:18px;border-radius:50%;
+    background:var(--crema);border:2px solid var(--terracota);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tl-dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--terracota);}
+  .tl-item.hoy .tl-dot{border-color:var(--dorado-osc);box-shadow:0 0 0 4px rgba(201,162,75,.18);}
+  .tl-item.hoy .tl-dot::after{background:var(--dorado-osc);}
+  .tl-fecha{
+    font-family:'Jost',sans-serif;font-weight:600;font-size:.72rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);margin-bottom:3px;
+  }
+  .tl-item.hoy .tl-fecha{color:var(--dorado-osc);}
+  .tl-titulo{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-weight:600;color:var(--tinta);margin-bottom:2px;line-height:1.25;}
+  .tl-desc{font-size:.95rem;color:var(--tinta-suave);}
+
+  /* ---------- Cuadra / no cuadra ---------- */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px;}
+  .dual-card{border-radius:6px;padding:24px 22px;box-shadow:var(--sombra-suave);}
+  .dual-ok{background:linear-gradient(180deg,#EEF1E8,#E6EBDD);border:1px solid #D4DBC6;}
+  .dual-no{background:linear-gradient(180deg,#F5E9E3,#F1E0D6);border:1px solid #E4CDBF;}
+  .dual-card h4{
+    font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-weight:600;margin-bottom:14px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .dual-ok h4{color:var(--salvia-osc);}
+  .dual-no h4{color:var(--terracota);}
+  .dual-card ul{list-style:none;}
+  .dual-card li{font-size:.95rem;line-height:1.5;color:var(--tinta-suave);padding:8px 0 8px 22px;position:relative;border-bottom:1px solid rgba(58,53,46,.07);}
+  .dual-card li:last-child{border-bottom:none;}
+  .dual-ok li::before{content:"✓";position:absolute;left:0;color:var(--salvia-osc);font-weight:600;}
+  .dual-no li::before{content:"✦";position:absolute;left:0;color:var(--terracota);font-size:.8rem;top:10px;}
+  .badge-icon{width:24px;height:24px;flex:0 0 24px;}
+
+  /* ---------- Destacado revelador ---------- */
+  .revelador{
+    background:linear-gradient(135deg,#46392E,#5A4536);color:var(--crema);
+    border-radius:8px;padding:34px 30px;box-shadow:var(--sombra);position:relative;overflow:hidden;
+  }
+  .revelador::before{
+    content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,75,.22),transparent 70%);
+  }
+  .revelador .etq{font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.26em;text-transform:uppercase;font-size:.64rem;color:var(--dorado);margin-bottom:12px;position:relative;}
+  .revelador h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:#FBF4E6;margin-bottom:14px;position:relative;line-height:1.25;}
+  .revelador p{font-size:1.05rem;color:#EBE0CE;position:relative;}
+  .revelador strong{color:var(--dorado);font-weight:500;}
+
+  /* ---------- Hipótesis ---------- */
+  .hipo{
+    background:var(--blanco-calido);border:1px solid var(--crema-osc);
+    border-radius:8px;padding:24px 24px;margin-bottom:16px;box-shadow:var(--sombra-suave);
+    border-left:5px solid var(--piedra-clara);transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .hipo:hover{transform:translateY(-2px);box-shadow:var(--sombra);}
+  .hipo.alta{border-left-color:var(--terracota);}
+  .hipo.media-alta{border-left-color:var(--dorado-osc);}
+  .hipo.media{border-left-color:var(--salvia);}
+  .hipo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px;flex-wrap:wrap;}
+  .hipo-num{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--piedra-clara);line-height:1;flex:0 0 auto;}
+  .hipo-tit{font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:600;color:var(--tinta);line-height:1.2;flex:1;min-width:200px;}
+  .nivel{
+    font-family:'Jost',sans-serif;font-weight:600;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:5px 11px;border-radius:20px;white-space:nowrap;flex:0 0 auto;
+  }
+  .nivel.alta{background:rgba(168,92,62,.14);color:var(--terracota);}
+  .nivel.media-alta{background:rgba(166,132,47,.16);color:var(--dorado-osc);}
+  .nivel.media{background:rgba(139,154,123,.18);color:var(--salvia-osc);}
+  .hipo p{font-size:.97rem;color:var(--tinta-suave);}
+
+  /* ---------- Pruebas ---------- */
+  .prueba{
+    display:flex;gap:18px;align-items:flex-start;
+    background:var(--blanco-calido);border:1px solid var(--crema-osc);
+    border-radius:8px;padding:22px 22px;margin-bottom:14px;box-shadow:var(--sombra-suave);
+  }
+  .prueba-n{
+    flex:0 0 42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,var(--dorado),var(--dorado-osc));
+    color:#fff;font-family:'Cinzel',serif;font-size:1.05rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .prueba h4{font-family:'Cormorant Garamond',serif;font-size:1.26rem;font-weight:600;color:var(--tinta);margin-bottom:4px;}
+  .prueba .estrella{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terracota);font-weight:600;margin-bottom:7px;display:block;}
+  .prueba p{font-size:.95rem;color:var(--tinta-suave);}
+
+  /* ---------- Semáforo alerta ---------- */
+  .semaforo{display:grid;gap:14px;margin-top:6px;}
+  .sem-fila{display:flex;gap:16px;align-items:flex-start;border-radius:8px;padding:18px 20px;}
+  .sem-rojo{background:linear-gradient(180deg,#F4E1DC,#EFD4CC);border:1px solid #E2BCB0;}
+  .sem-ambar{background:linear-gradient(180deg,#F6EEDB,#F1E5C9);border:1px solid #E6D3A4;}
+  .sem-luz{flex:0 0 16px;width:16px;height:16px;border-radius:50%;margin-top:5px;}
+  .sem-rojo .sem-luz{background:var(--rojo-alerta);box-shadow:0 0 0 4px rgba(178,74,60,.16);}
+  .sem-ambar .sem-luz{background:var(--dorado-osc);box-shadow:0 0 0 4px rgba(166,132,47,.16);}
+  .sem-fila h4{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;margin-bottom:5px;color:var(--tinta);}
+  .sem-fila p{font-size:.93rem;color:var(--tinta-suave);}
+
+  /* ---------- Fases (puente) ---------- */
+  .fase{position:relative;padding:0 0 28px 56px;}
+  .fase:last-child{padding-bottom:0;}
+  .fase::before{content:"";position:absolute;left:19px;top:38px;bottom:0;width:2px;background:linear-gradient(180deg,var(--salvia),var(--crema-osc));}
+  .fase:last-child::before{display:none;}
+  .fase-n{
+    position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
+    background:var(--salvia);color:#fff;font-family:'Cinzel',serif;font-size:1.05rem;
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra-suave);
+  }
+  .fase h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--tinta);margin-bottom:5px;line-height:1.2;}
+  .fase p{font-size:.96rem;color:var(--tinta-suave);}
+
+  /* ---------- Puente / programa ---------- */
+  .puente{
+    background:linear-gradient(135deg,#3C4634,#55654A);color:var(--crema);
+    border-radius:10px;padding:38px 32px;box-shadow:var(--sombra);
+    text-align:center;position:relative;overflow:hidden;margin-top:30px;
+  }
+  .puente::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,rgba(255,255,255,.03) 0 2px,transparent 2px 24px);}
+  .puente-inner{position:relative;z-index:2;}
+  .puente .etq{font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.28em;text-transform:uppercase;font-size:.64rem;color:var(--dorado);margin-bottom:14px;}
+  .puente h3{font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:500;letter-spacing:.04em;color:#FBF4E6;margin-bottom:14px;line-height:1.3;}
+  .puente p{font-size:1.04rem;color:#E9E0D0;max-width:620px;margin:0 auto 1em;}
+  .puente strong{color:var(--dorado);font-weight:500;}
+  .puente-prog{
+    display:inline-block;margin-top:12px;font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem;font-style:italic;color:#FBF4E6;
+    border-top:1px solid rgba(201,162,75,.4);border-bottom:1px solid rgba(201,162,75,.4);
+    padding:10px 24px;
+  }
+
+  /* ---------- Cierre ---------- */
+  .cierre{
+    background:var(--blanco-calido);border:1px solid var(--crema-osc);border-top:4px solid var(--terracota);
+    border-radius:6px;padding:36px 32px;box-shadow:var(--sombra-suave);
+    font-family:'Cormorant Garamond',serif;font-size:1.26rem;line-height:1.65;color:var(--tinta-suave);text-align:center;
+  }
+  .cierre p{margin-bottom:1em;}
+  .cierre .tagline{font-style:italic;color:var(--terracota);font-size:1.32rem;margin:1.2em 0;}
+  .firma{font-family:'Cinzel',serif;font-size:1.05rem;letter-spacing:.05em;color:var(--tinta);margin-top:1.1em;font-weight:500;}
+  .firma small{display:block;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--piedra);margin-top:6px;font-weight:400;}
+
+  /* ---------- Prep cita (interactivo) ---------- */
+  .prep{background:linear-gradient(180deg,#F3EEE2,#EDE5D4);border:1px solid var(--crema-osc);border-radius:8px;padding:28px 26px;}
+  .prep h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--tinta);margin-bottom:6px;}
+  .prep .nota{font-size:.92rem;color:var(--tinta-suave);margin-bottom:18px;}
+  .prep label{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terracota);margin:14px 0 6px;}
+  .prep textarea{
+    width:100%;min-height:90px;resize:vertical;border:1px solid var(--crema-osc);border-radius:6px;
+    padding:12px 14px;font-family:'Jost',sans-serif;font-size:.96rem;font-weight:300;color:var(--tinta);
+    background:var(--blanco-calido);line-height:1.6;
+  }
+  .prep textarea:focus{outline:2px solid var(--dorado);outline-offset:1px;border-color:var(--dorado);}
+  .guardado{font-size:.78rem;color:var(--salvia-osc);margin-top:10px;min-height:18px;font-weight:500;transition:opacity .4s;}
+
+  /* ---------- Botones ---------- */
+  .acciones{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+  .btn{
+    font-family:'Jost',sans-serif;font-weight:500;font-size:.82rem;letter-spacing:.08em;
+    padding:13px 26px;border-radius:40px;border:none;cursor:pointer;text-decoration:none;
+    transition:transform .2s ease,box-shadow .2s ease;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--terracota),var(--terracota-claro));color:#fff;box-shadow:var(--sombra-suave);}
+  .btn-ghost{background:transparent;color:var(--terracota);border:1.5px solid var(--terracota);}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--sombra);}
+
+  /* ---------- Divisor ---------- */
+  .div-orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 0;color:var(--dorado);opacity:.7;}
+  .div-orn::before,.div-orn::after{content:"";height:1px;width:70px;background:var(--dorado);opacity:.5;}
+  .div-orn span{font-size:.8rem;letter-spacing:.3em;}
+
+  /* ---------- Pie ---------- */
+  footer{background:#2E2A24;color:var(--piedra-clara);text-align:center;padding:40px 24px;margin-top:50px;}
+  footer .cinzel{color:var(--dorado);font-size:1.1rem;letter-spacing:.1em;margin-bottom:8px;}
+  footer p{font-size:.82rem;line-height:1.7;max-width:560px;margin:0 auto;color:#B7AE9F;}
+  footer .legal{margin-top:18px;font-size:.7rem;color:#7E7768;line-height:1.6;}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:600px){
+    body{font-size:16px;}
+    .dual{grid-template-columns:1fr;}
+    section.bloque{padding:42px 0;}
+    .carta,.revelador,.puente,.cierre,.prep{padding:26px 22px;}
+    .hipo-tit{min-width:100%;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .portada{min-height:auto;page-break-after:always;background:#46392E!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .scroll-hint,.acciones,.btn,.prep textarea{display:none!important;}
+    .revelador,.puente,footer,.dual-ok,.dual-no,.sem-rojo,.sem-ambar,.aviso{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.bloque{padding:22px 0;page-break-inside:avoid;}
+    .hipo,.prueba,.fase{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<header class="portada">
+  <div class="portada-inner">
+    <div class="marca-sup">Kiko Martínez · Terapeuta Natural</div>
+    <div class="sello">KM</div>
+    <h1>Informe Integrativo<br>de Orientación</h1>
+    <div class="sub">Cuando el cuerpo insiste, conviene escucharlo</div>
+    <div class="linea-fina"></div>
+    <p class="para-quien">Preparado para <strong>Luciana</strong></p>
+    <p class="para-quien" style="font-size:1.05rem;color:#D9CDB8;">Tobillo derecho · revisión integral del proceso</p>
+    <div class="meta">Sevilla · Junio 2026</div>
+    <div class="codigo">REF · LM-TOB-0626</div>
+  </div>
+  <div class="scroll-hint">Desliza ↓</div>
+</header>
+
+<main>
+
+<!-- ============ CARTA ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="eyebrow">Antes de empezar</div>
+    <div class="carta">
+      <p class="saludo">Querida Luciana,</p>
+      <p>He revisado hoy, con calma y una a una, todas las cosas que me has hecho llegar: la resonancia, las radiografías en carga, las fotos de cuando te caíste, los ejercicios que estás haciendo y, sobre todo, lo que tú misma me cuentas de cómo va respondiendo el pie día a día. Y quiero darte algo más que una opinión rápida: quiero ofrecerte una mirada ordenada de todo lo que ha pasado en estos dos años y medio, porque creo que ahí, en el conjunto, está la clave que se nos puede estar escapando.</p>
+      <p>Te voy a hablar con la franqueza de siempre. Hay un patrón en tu tobillo que no encaja con la idea de «un esguince que se cura y ya está». No es alarma; es atención. Tu propio cuerpo lleva tiempo dando una señal muy clara, y mi trabajo aquí es ayudarte a leerla y a llegar bien preparada a quien tenga que mirarlo en profundidad.</p>
+      <p>Este informe es justo eso: un mapa. Ni más, ni menos. Hecho con cariño y con criterio, para que dejes de dar vueltas.</p>
+      <p class="firma-carta">— Kiko</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVISO ============ -->
+<section class="bloque" style="padding-top:0;">
+  <div class="wrap">
+    <div class="aviso">
+      <span class="etq">Importante · Léelo primero</span>
+      <h3>Esto no es un diagnóstico ni sustituye a tu médico</h3>
+      <p>Soy <strong>terapeuta natural</strong>, no médico. Este documento <strong>no constituye información sanitaria ni un diagnóstico</strong>: eso corresponde en exclusiva al personal sanitario cualificado (tu médico, traumatólogo o radiólogo). Lo que tienes en tus manos es una <strong>orientación integrativa</strong>, una lectura razonada de tu proceso pensada para que la compartas con los profesionales que te atienden y para que tu próxima consulta sea mucho más útil. <strong>No sustituye en ningún caso una evaluación médica ni las pruebas que tu médico considere.</strong></p>
+      <p style="margin-top:16px;padding-top:14px;border-top:1px solid #DDD0BC;font-weight:500;color:var(--terracota);">En resumen: este informe es mi opinión como terapeuta natural. Toda valoración, toda interpretación de las pruebas y toda decisión sobre tu salud corresponde siempre a un profesional sanitario —que yo no soy—.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRONOLOGÍA ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="eyebrow">El recorrido</div>
+    <h2 class="titulo">Tu historia, <span class="acento">ordenada</span></h2>
+    <p class="lead">Cuando se ponen en fila todos los episodios, se ve algo que suelto, en informes sueltos, cuesta percibir: este tobillo lleva dos años y medio sin terminar de cerrarse.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Enero 2024</div>
+        <div class="tl-titulo">La caída</div>
+        <div class="tl-desc">Fractura en la base del quinto metatarsiano del pie derecho. El hematoma que se ve en tus fotos, bajando hacia el talón y la planta, corresponde a este momento.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Mayo 2024</div>
+        <div class="tl-titulo">La torsión</div>
+        <div class="tl-desc">Nuevo episodio con afectación del ligamento lateral externo del tobillo. La inflamación de las fotos de esta etapa encaja aquí.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Nov – Dic 2024</div>
+        <div class="tl-titulo">Resonancia y consulta externa</div>
+        <div class="tl-desc">Se orienta como inestabilidad / esguince de tobillo, con tratamiento conservador, alta y recomendación de seguir con fisioterapia y calzado sin tacón.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Tercera recaída</div>
+        <div class="tl-titulo">Infiltración de PRP</div>
+        <div class="tl-desc">Tras volver a doblarte, se recurre a plasma rico en plaquetas. Una señal de que la zona seguía sin estabilizarse por sí sola.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Primavera 2026</div>
+        <div class="tl-titulo">Radiografías en carga y plantillas</div>
+        <div class="tl-desc">Estudio de ambos pies en carga y adaptación de plantillas, hace un par de meses.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Desde el 16 de junio 2026</div>
+        <div class="tl-titulo">Pauta actual</div>
+        <div class="tl-desc">Fisioterapia una vez por semana (masaje, diatermia, presoterapia puntual), magnetoterapia cuatro horas al día en casa y bici quince minutos. Los ejercicios, en pausa, porque combinarlos te carga e inflama el tobillo.</div>
+      </div>
+      <div class="tl-item hoy">
+        <div class="tl-dot"></div>
+        <div class="tl-fecha">Ayer mismo</div>
+        <div class="tl-titulo">La señal que lo confirma</div>
+        <div class="tl-desc">Subiste la bici de quince a veinte minutos. Solo cinco minutos de más, y al bajar ya notabas una <strong>tirantez extrema en la parte posterior del pie</strong>. Y recuerdas que el Pilates suave de máquina te dejó <strong>diez días casi sin poder mover el pie</strong>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUADRA / NO CUADRA ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="eyebrow">La pieza central</div>
+    <h2 class="titulo">Lo que cuadra <span class="acento">y lo que no</span></h2>
+    <p class="lead">Separar una cosa de la otra es justo el valor de este informe. No todo lo que te pasa es un misterio: una parte está bien explicada. Pero hay otra parte que pide ser mirada de nuevo.</p>
+
+    <div class="dual">
+      <div class="dual-card dual-ok">
+        <h4>✓ Lo que sí encaja</h4>
+        <ul>
+          <li>La fractura del metatarsiano de enero quedó atrás como evento puntual.</li>
+          <li>Hubo lesión ligamentosa real en la torsión: el dolor y la inestabilidad de aquellos meses tienen explicación.</li>
+          <li>La resonancia de 2024 describió derrame en las zonas subastragalina y astrágalo-escafoidea: es coherente con una articulación que estuvo irritada.</li>
+          <li>La pauta de fisioterapia, magnetoterapia y plantillas es razonable como sostén del proceso.</li>
+        </ul>
+      </div>
+      <div class="dual-card dual-no">
+        <h4>✦ Lo que no nos cuadra</h4>
+        <ul>
+          <li>Dos años y medio después, el tobillo se sigue inflamando con cargas mínimas. Un esguince simple no hace eso.</li>
+          <li>La reactividad es desproporcionada: cinco minutos más de bici disparan tirantez extrema; un Pilates suave deja diez días de bloqueo.</li>
+          <li>Ya te están fortaleciendo los peroneos y, aun así, sigue cediendo. Si fuera solo falta de fuerza, este trabajo debería ayudar, no encender el tobillo.</li>
+          <li>La tirantez aparece en la <strong>parte posterior</strong>, una pista nueva que conviene no ignorar.</li>
+          <li>La única resonancia que existe es de finales de 2024: anterior a la última recaída y al PRP. Está desactualizada.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVELADOR ============ -->
+<section class="bloque" style="padding-top:0;">
+  <div class="wrap">
+    <div class="revelador">
+      <div class="etq">El detalle que más me hace pensar</div>
+      <h3>Que un trabajo suave encienda el tobillo no tranquiliza: orienta</h3>
+      <p>Aquí está el corazón de todo. Estás haciendo ejercicios <strong>sin carga y aislados</strong> —bandas para girar el pie hacia afuera, tirar adelante y atrás, una pelota en el suelo—. Es trabajo temprano y bien intencionado. Pero el tobillo te falla justo en lo <strong>contrario</strong>: cuando pisas la arena, cuando aprietas en la bici, cuando hay peso real sobre superficie inestable.</p>
+      <p>Hay un puente que falta: el del <strong>equilibrio y el control del tobillo en carga</strong>. Y, sobre todo, hay un hecho que pesa: si incluso un estímulo mínimo lo inflama durante días, es porque debajo puede haber <strong>una estructura irritable que se reactiva con cada esfuerzo</strong>. Eso no se resuelve insistiendo a ciegas. Eso se mira.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIPÓTESIS ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="eyebrow">Hacia dónde mirar</div>
+    <h2 class="titulo">Posibles causas, <span class="acento">por orden de sospecha</span></h2>
+    <p class="lead">No son diagnósticos. Son las hipótesis que, con todo lo que sé de tu caso, yo querría que se descartaran o confirmaran con una prueba dirigida. Las ordeno de mayor a menor sospecha.</p>
+
+    <div class="hipo alta">
+      <div class="hipo-top">
+        <span class="hipo-num">01</span>
+        <div class="hipo-tit">Inestabilidad crónica + déficit de control en carga</div>
+        <span class="nivel alta">Sospecha alta</span>
+      </div>
+      <p>Las recidivas repetidas dejan el tobillo con poca capacidad de estabilizarse en movimiento real. No es solo músculo: es coordinación, equilibrio y reacción. Explica de forma muy limpia que se te inflame al pisar la arena (descalza, superficie inestable) o al apretar un poco más. Es el círculo vicioso clásico: se inflama → paras → se desacondiciona → vuelve a fallar.</p>
+    </div>
+
+    <div class="hipo alta">
+      <div class="hipo-top">
+        <span class="hipo-num">02</span>
+        <div class="hipo-tit">Tendones peroneos (tendinopatía, fisura o subluxación)</div>
+        <span class="nivel alta">Sospecha alta</span>
+      </div>
+      <p>Son los grandes olvidados tras los esguinces laterales de repetición, y son precisamente los estabilizadores que frenan que el pie se vuelva hacia dentro. La <strong>tirantez en la parte posterior</strong> que notaste ayer encaja con su recorrido, justo por detrás del tobillo. Que ya los entrenes y aun así reaccione refuerza la sospecha de que el problema puede estar en el propio tendón, no en su fuerza.</p>
+    </div>
+
+    <div class="hipo media-alta">
+      <div class="hipo-top">
+        <span class="hipo-num">03</span>
+        <div class="hipo-tit">Lesión osteocondral de la cúpula del astrágalo</div>
+        <span class="nivel media-alta">Sospecha media-alta</span>
+      </div>
+      <p>Es la causa silenciosa por excelencia del dolor y la hinchazón que persisten «aunque los ligamentos estén bien». El derrame mantenido que describía tu resonancia encaja con una irritación dentro de la articulación. Es una de las cosas que una imagen actualizada vería con claridad.</p>
+    </div>
+
+    <div class="hipo media">
+      <div class="hipo-top">
+        <span class="hipo-num">04</span>
+        <div class="hipo-tit">Síndrome del seno del tarso / zona subastragalina</div>
+        <span class="nivel media">Sospecha media</span>
+      </div>
+      <p>El derrame subastragalino que aparecía en tus pruebas apunta también hacia aquí. Es una zona pequeña, fácil de pasar por alto, que da inestabilidad y molestia persistente tras los esguinces.</p>
+    </div>
+
+    <div class="hipo media">
+      <div class="hipo-top">
+        <span class="hipo-num">05</span>
+        <div class="hipo-tit">Pinzamiento anterolateral de partes blandas</div>
+        <span class="nivel media">Sospecha media</span>
+      </div>
+      <p>Tejido cicatricial o sinovitis que se «pellizca» con el movimiento y se enciende justo con la actividad. Encajaría con esa reacción tan inmediata a la carga.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRUEBAS ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="eyebrow">El paso concreto</div>
+    <h2 class="titulo">Qué pediría yo <span class="acento">ahora mismo</span></h2>
+    <p class="lead">Esto es lo que, en mi opinión, separaría de una vez las dos grandes posibilidades: si lo que se inflama es tejido sin entrenar, o si hay una lesión activa que se reagudiza con cada carga. Llévalo a tu médico como propuesta a valorar.</p>
+
+    <div class="prueba">
+      <div class="prueba-n">1</div>
+      <div>
+        <h4>Ecografía dinámica del tobillo</h4>
+        <span class="estrella">★ La prueba reina para tu caso</span>
+        <p>Permite ver los tendones peroneos <em>en movimiento</em> y detectar fisuras o subluxación que una imagen estática no capta. Es ágil, accesible y muy informativa para lo que sospechamos.</p>
+      </div>
+    </div>
+
+    <div class="prueba">
+      <div class="prueba-n">2</div>
+      <div>
+        <h4>Resonancia magnética actualizada y dirigida</h4>
+        <span class="estrella">★ Para mirar cúpula astragalina y peroneos</span>
+        <p>La que tienes es de 2024, anterior a la última recaída. Una resonancia nueva, enfocada a cartílago del astrágalo y tendones, despejaría las hipótesis de fondo.</p>
+      </div>
+    </div>
+
+    <div class="prueba">
+      <div class="prueba-n">3</div>
+      <div>
+        <h4>Valoración por traumatólogo de pie y tobillo</h4>
+        <span class="estrella">★ Quien debe interpretar y decidir</span>
+        <p>Idealmente un especialista en tobillo y pie, que cruce estas pruebas con la exploración y marque el camino. Este informe está pensado precisamente para que llegues a esa cita con todo ordenado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÑALES DE ALERTA ============ -->
+<section class="bloque" style="padding-top:0;">
+  <div class="wrap">
+    <div class="eyebrow">Mientras tanto</div>
+    <h2 class="titulo">Señales para <span class="acento">estar atenta</span></h2>
+    <div class="semaforo">
+      <div class="sem-fila sem-rojo">
+        <div class="sem-luz"></div>
+        <div>
+          <h4>Consulta médica sin demora si…</h4>
+          <p>El tobillo se hincha de forma brusca y marcada, te impide apoyar el pie, aparece calor intenso o enrojecimiento, o el dolor se dispara y no cede en reposo. Ahí no se espera: se consulta.</p>
+        </div>
+      </div>
+      <div class="sem-fila sem-ambar">
+        <div class="sem-luz"></div>
+        <div>
+          <h4>Frena y revisa la carga si…</h4>
+          <p>Cualquier actividad te deja tirantez o inflamación que dura más de 24 horas. Esa respuesta tardía es la señal de que el estímulo fue excesivo para el tejido tal y como está hoy. Menos es más hasta que sepamos qué hay debajo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HACIA DÓNDE IRÍA EL TRABAJO ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="eyebrow">El camino, una vez sepamos</div>
+    <h2 class="titulo">Hacia dónde iría <span class="acento">el trabajo a partir de aquí</span></h2>
+    <p class="lead">Te explico la lógica del recorrido, no una lista de ejercicios. Porque el orden de las cosas, en tu caso, depende de lo que muestre la imagen. Y el trabajo de verdad no se improvisa: se construye paso a paso y se ajusta semana a semana.</p>
+
+    <div class="fase">
+      <div class="fase-n">1</div>
+      <h4>Calmar la irritabilidad</h4>
+      <p>Lo primero es bajar la reactividad del tobillo: dosificar la carga, trabajar sin entrar en dolor y vigilar siempre la respuesta a las 24 horas. Mientras el tejido se encienda con cualquier cosa, no tiene sentido exigirle más.</p>
+    </div>
+    <div class="fase">
+      <div class="fase-n">2</div>
+      <h4>Recuperar el control en carga (el puente que falta)</h4>
+      <p>Aquí está lo que ningún ejercicio actual te está dando: equilibrio y propiocepción <em>con peso real</em> —apoyo en un pie, superficies progresivamente inestables—. Es justo el puente entre lo que entrenas sentada y la demanda que te rompe en la arena.</p>
+    </div>
+    <div class="fase">
+      <div class="fase-n">3</div>
+      <h4>Volver, poco a poco, a lo que te gusta</h4>
+      <p>Y solo entonces, con el tobillo más fuerte y más fiable, retomar de forma progresiva el gesto que hoy lo enciende: la playa, el impacto, la actividad sin miedo. Condicionado, siempre, a lo que muestre la prueba.</p>
+    </div>
+
+    <div class="puente">
+      <div class="puente-inner">
+        <div class="etq">El paso siguiente, cuando tengas los resultados</div>
+        <h3>Este recorrido no es genérico:<br>se diseña a tu medida</h3>
+        <p>Después de dos años dando vueltas, lo que de verdad cambia las cosas no es un ejercicio suelto más, sino un <strong>plan ordenado, por fases, con seguimiento</strong> y con alguien que te lo vaya ajustando según responde tu tobillo. Eso es precisamente lo que trabajamos juntos en mi:</p>
+        <div class="puente-prog">Programa Personalizado de Movimiento KM</div>
+        <p style="margin-top:1.2em;">Cuando tengas la imagen actualizada y sepamos qué hay debajo, ese es el momento de sentarnos y montar tu programa: fuerza, control en carga y propiocepción graduadas, con tu semáforo clínico y tu progresión. Cada cosa a su tiempo, y cada paso con su sentido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREP CITA (interactivo) ============ -->
+<section class="bloque">
+  <div class="wrap">
+    <div class="prep">
+      <h3>Prepara tu próxima cita</h3>
+      <p class="nota">Un pequeño espacio para ti. Anota aquí lo que vayas notando y las preguntas que quieras hacerle al médico; se guarda solo en este dispositivo para que llegues con todo claro. Puedes imprimir el informe completo con el botón de abajo y llevarlo contigo.</p>
+
+      <label for="t1">Qué actividad me dispara la molestia (y cuánto tarda en aparecer)</label>
+      <textarea id="t1" data-key="prep_t1" placeholder="Ej.: tras 20' de bici, tirantez posterior inmediata…"></textarea>
+
+      <label for="t2">Dónde lo noto exactamente y cómo es (tirantez, pinchazo, hinchazón…)</label>
+      <textarea id="t2" data-key="prep_t2" placeholder="Ej.: parte de atrás del tobillo, tirantez que dura…"></textarea>
+
+      <label for="t3">Preguntas que quiero hacerle al médico</label>
+      <textarea id="t3" data-key="prep_t3" placeholder="Ej.: ¿se han valorado los tendones peroneos con ecografía dinámica?"></textarea>
+
+      <div class="guardado" id="guardado"></div>
+
+      <div class="acciones">
+        <button class="btn btn-primary" onclick="window.print()">↧ Guardar / imprimir en PDF</button>
+        <button class="btn btn-ghost" onclick="borrarNotas()">Borrar mis notas</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="bloque" style="padding-top:0;">
+  <div class="wrap">
+    <div class="div-orn"><span>✦</span></div>
+    <div class="cierre" style="margin-top:24px;">
+      <p>Luciana, tu instinto no te engañaba: aquí había un cabo suelto, y ahora está sobre la mesa. No para asustarte, sino para que por fin puedas tirar de él con sentido.</p>
+      <p>Has cuidado este pie durante mucho tiempo. Ahora toca darle la mirada precisa que merece, y a partir de ahí, reconstruir la confianza paso a paso. Estoy a tu lado para acompañarte en ese camino cuando llegue el momento.</p>
+      <p style="font-weight:500;color:var(--tinta);">Y recuerda: la última palabra sobre tu tobillo la tiene siempre tu médico. Yo estoy aquí para acompañarte en lo que está en mi mano como terapeuta.</p>
+      <p class="tagline">El cuerpo escucha. La emoción guía. La consciencia transforma.</p>
+      <div class="firma">
+        Tu bienestar, mi máxima prioridad · Kiko Martínez · Terapeuta Natural
+        <small>Sevilla · Junio 2026</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIE ============ -->
+<footer>
+  <div class="cinzel">KM · Kiko Martínez</div>
+  <p>Terapeuta Natural · Osteopatía · Reflexología · Biomagnetismo · Método Integrativo CEC®</p>
+  <p class="legal">
+    Este informe es un documento de orientación integrativa elaborado por un terapeuta natural. No constituye información sanitaria, diagnóstico médico ni tratamiento, y no sustituye la evaluación de un profesional sanitario cualificado. Las hipótesis y recomendaciones aquí recogidas deben ser valoradas y confirmadas por tu médico, traumatólogo o radiólogo. Documento personal y confidencial, preparado en exclusiva para Luciana.
+  </p>
+</footer>
+
+<script>
+  // Persistencia local de las notas de preparación
+  (function(){
+    var campos = document.querySelectorAll('textarea[data-key]');
+    var aviso = document.getElementById('guardado');
+    var timer = null;
+
+    campos.forEach(function(c){
+      try{
+        var v = localStorage.getItem(c.dataset.key);
+        if(v !== null) c.value = v;
+      }catch(e){}
+      c.addEventListener('input', function(){
+        try{ localStorage.setItem(c.dataset.key, c.value); }catch(e){}
+        mostrarGuardado();
+      });
+    });
+
+    function mostrarGuardado(){
+      if(!aviso) return;
+      aviso.textContent = '✓ Guardado en este dispositivo';
+      aviso.style.opacity = '1';
+      clearTimeout(timer);
+      timer = setTimeout(function(){ aviso.style.opacity = '0'; }, 1800);
+    }
+
+    window.borrarNotas = function(){
+      if(!confirm('¿Borrar todas tus notas de este dispositivo?')) return;
+      campos.forEach(function(c){
+        try{ localStorage.removeItem(c.dataset.key); }catch(e){}
+        c.value = '';
+      });
+      mostrarGuardado();
+      if(aviso) aviso.textContent = '✓ Notas borradas';
+    };
+  })();
+</script>
+
+</body>
+</html>
